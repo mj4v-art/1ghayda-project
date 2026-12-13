@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Press+Start+2P&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <title>Career Quest 2</title>
+</head>
+<body>
+
+    <!-- خلفية النجوم + لوحة المفرقعات -->
+    <div class="stars"></div>
+    <canvas id="cv"></canvas>
+
+    <!-- الشريط العلوي: اسم الشاشة + النقاط + زر الثيم + شريط التقدم -->
+    <div class="hud">
+        <div class="row px">
+            <span id="where">START</span>
+            <span class="xpv" id="xp">0 / 15 XP</span>
+            <button class="tbtn" id="theme" aria-label="Switch theme">◐</button>
+        </div>
+        <div class="bar"><div id="fill"></div></div>
+    </div>
+
+    <main>
+
+        <!-- شاشة البداية -->
+        <section class="scr start center on" id="s-start">
+            <svg class="pad" width="150" height="100" viewBox="0 0 96 64" aria-hidden="true">
+                <rect x="4" y="10" width="88" height="46" rx="23" fill="#a855f7"/>
+                <rect x="20" y="25" width="22" height="7" rx="3" fill="#fff"/>
+                <rect x="27.5" y="17.5" width="7" height="22" rx="3" fill="#fff"/>
+                <circle cx="66" cy="22" r="5" fill="#ec4899"/>
+                <circle cx="78" cy="32" r="5" fill="#06b6d4"/>
+                <circle cx="66" cy="42" r="5" fill="#fb923c"/>
+                <circle cx="54" cy="32" r="5" fill="#84cc16"/>
+            </svg>
+            <h1 class="title px">CAREER QUEST</h1>
+            <p class="muted"><b>English in the Workplace</b> · Project</p>
+            <p class="muted">Prepared by: <b>GHAYDA MOHAMMED</b></p>
+            <p class="muted">Flip the cards, finish the levels, collect all badges.</p>
+            <button class="btn pulse px" id="go">PRESS START</button>
+        </section>
+
+        <!-- خريطة المراحل (تتعبى من الجافاسكربت) -->
+        <section class="scr" id="s-map">
+            <h2 class="px center" style="font-size:.85rem;margin:0 0 6px">CHOOSE YOUR LEVEL</h2>
+            <p class="muted center">Finish a level to unlock the next one.</p>
+            <div class="map" id="map"></div>
+        </section>
+
+        <!-- شاشة المرحلة (تتعبى من الجافاسكربت) -->
+        <section class="scr" id="s-lvl"></section>
+
+        <!-- شاشة النهاية -->
+        <section class="scr center" id="s-end">
+            <div class="big">⭐⭐⭐</div>
+            <h2 class="px" style="font-size:1rem;color:var(--k)">QUEST COMPLETE!</h2>
+            <p>You earned <b>15 XP</b> and collected all badges:</p>
+            <div class="chips" id="badges"></div>
+            <p class="muted">Thank you for reading my project.</p>
+            <button class="btn ghost" id="again">Play again</button>
+            <button class="btn" id="tomap">Review levels</button>
+        </section>
+
+    </main>
+
+    <!-- الإشعار الصغير -->
+    <div class="toast" id="toast"></div>
+
+    <!-- الشريط السفلي الثابت (يظهر في المراحل فقط) -->
+    <div class="dock" id="dock">
+        <button class="btn ghost" id="bk">← Back</button>
+        <button class="btn ghost" id="mp">Map</button>
+        <span class="dots" id="dots"></span>
+        <button class="btn" id="fin">Next level →</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
