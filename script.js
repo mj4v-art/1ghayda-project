@@ -1,7 +1,18 @@
 var L = [
     {
         t: "Your Dream Job", c: "#a855f7", b: "Dreamer",
-        text: "My dream job is to become a game programmer. I am passionate about this career because I love realistic video games, especially Red Dead Redemption 2. I am always amazed by its stunning graphics and fine details, such as the clouds, trees, and storms, and these details make me wonder how developers create such realistic worlds. I want to try building them myself. I am currently studying programming and computer science. In middle school, I created a simple Pac-Man game using Scratch, and now I know C++, along with some knowledge of Java, C#, and Python. To succeed in this job, I need strong programming skills, problem-solving ability, attention to detail, and good communication. As a game programmer, I expect to write code for game mechanics, fix bugs, test new features, and collaborate with designers and artists. I am also interested in working as a programmer for a realistic roleplay server such as Mystery Town, a FiveM server based on GTA, where I can help create an immersive daily-life experience for players. After graduation, I am thinking about continuing my studies in computer engineering because I enjoy taking things apart, building them, and fixing them. I also plan to learn software engineering on my own at home, build a portfolio of projects, and apply for internships at game studios.",
+        text:`My dream job is to become a game programmer. I am passionate about this career because I love realistic video games,
+        especially Red Dead Redemption 2. I am always amazed by its stunning graphics and fine details, such as the clouds, trees,
+        and storms, and these details make me wonder how developers create such realistic worlds. I want to try building them myself. 
+        I am currently studying programming and computer science. In middle school, I created a simple Pac-Man game using Scratch,
+        and now I know C++, along with some knowledge of Java, C#, and Python. To succeed in this job, I need experience in 
+        software engineering, strong programming skills, problem-solving ability, attention to detail, and good communication.
+        As a game programmer, I expect to write code for game mechanics, fix bugs, test new features, and collaborate with
+        designers and artists. I am also interested in working as a programmer for a realistic roleplay server such as 
+        Mystery Town, a FiveM server (a custom multiplayer server) based on GTA, where I can help create an immersive
+        daily-life experience for players. After graduation, I am thinking about continuing my studies in computer engineering 
+        because I enjoy taking things apart, building them, and fixing them. I also plan to learn software engineering 
+        on my own at home, build a portfolio of projects, and apply for internships at game studios.`,
         cards: [
             ["🎮", "Passion", "Realistic worlds like Red Dead Redemption 2 inspire me to build my own."],
             ["💻", "Skills", "C++, plus some Java, C# and Python. My first game was Pac-Man in Scratch."],
@@ -10,19 +21,42 @@ var L = [
     },
     {
         t: "Essential Business Skills", c: "#ec4899", b: "Problem Solver",
-        text: "Employees need several essential skills to succeed in the workplace, and I believe problem-solving is one of the most important. Every job involves challenges, and employees who can analyze a problem and find a practical solution save time and money for their company. Communication is also vital because clear messages prevent misunderstandings and build trust with colleagues and clients. Teamwork is another key skill, since most companies depend on groups of people sharing ideas and responsibilities. Personally, I prefer working independently because I feel I perform better and stay more focused. In group projects, I often take responsibility for checking everyone’s work because I care about quality and the final outcome is shared. This experience taught me that I need to improve my teamwork by trusting others and dividing tasks clearly. In addition, time management and handling pressure are important, and I am confident that I can work under pressure as long as the final result is excellent and something I am proud of.",
+        text:`Employees need several essential skills to succeed in the workplace, and I believe problem-solving is one of
+        the most important. Every job involves challenges, and employees who can analyze a problem and find a practical 
+        solution save time and money for their company. Communication is also vital because clear messages prevent 
+        misunderstandings and build trust with colleagues and clients. For example, when I send a clear update to my team,
+        everyone knows their tasks. Teamwork is another key skill, since most companies depend on groups of people sharing 
+        ideas and responsibilities. Personally, I prefer working independently because I feel I perform better and stay more focused. 
+        In group projects, I often take responsibility for checking everyone’s work because I care about quality and the 
+        final outcome is shared. This experience taught me that I need to improve my teamwork by trusting others 
+        and dividing tasks clearly. Time management is equally important because employees must prioritize tasks and meet deadlines.
+        For example, I use a calendar and a to-do list to finish my assignments before the due date. In addition, 
+        handling pressure is important, and I am confident that I can work under pressure as long as the final result is
+        excellent and something I am proud of.`,
         cards: [
-            ["🧠", "Problem-solving", "My strongest skill: analyze the problem, then find a practical solution."],
-            ["🎯", "Focus", "I perform best independently and I care about quality and details."],
-            ["🌱", "Growing", "I am learning to trust teammates and divide tasks clearly."]
+            ["🧠", "Problem-solving", "My strongest skill: I analyze the problem, then find a practical solution."],
+            ["💬", "Communication", "Clear messages prevent misunderstandings and build trust with colleagues and clients."],
+            ["⏰", "Time management", "I prioritize tasks and meet deadlines using a to-do list."]
         ]
     },
     {
         t: "Technology in the Workplace", c: "#06b6d4", b: "Tech Thinker",
-        text: "Modern technology has greatly changed the workplace. Its main advantages are saving time, reducing costs, and improving accuracy. Tools such as email, Microsoft Teams, and cloud storage like Google Drive help employees communicate and share files easily, even from different locations. Artificial intelligence has also made many tasks easier, including programming. However, technology has disadvantages. Relying too much on AI can limit creativity because people may stop thinking for themselves and depend on it immediately. In my opinion, technology should support employees rather than replace their thinking. Other disadvantages include distractions and cybersecurity risks. Businesses can use technology wisely by training employees, protecting company data, and encouraging workers to use digital tools as helpers, not as substitutes for creativity. In this way, technology can improve both productivity and communication.",
+        text:`Modern technology has greatly changed the workplace. Its main advantages are saving time, reducing costs,
+        and improving accuracy. Tools such as email, Microsoft Teams, and cloud storage like Google Drive help employees 
+        communicate and share files easily, even from different locations. Artificial intelligence tools such as ChatGPT 
+        and Gemini have also made many tasks easier, such as writing emails, summarizing reports, and helping with programming.
+        However, technology has disadvantages. Relying too much on AI can limit creativity because people may stop thinking 
+        for themselves and depend on it immediately. For example, a junior programmer at a game studio who copies every solution
+        from ChatGPT without understanding it may fail to fix the problem when a new bug appears. In my opinion, technology
+        should support employees rather than replace their thinking. Other disadvantages include distractions 
+        and cybersecurity risks. Businesses can use technology wisely by training employees, protecting company data,
+        and encouraging workers to use digital tools as helpers, not as substitutes for creativity. For example, 
+        a team can upload a project file to Google Drive and share its link in Microsoft Teams, 
+        so every member can open and update the same version from any location without sending outdated copies. 
+        In this way, technology can improve both productivity and communication.`,
         cards: [
-            ["⚡", "Power-ups", "Email, Microsoft Teams and Google Drive make teamwork faster."],
-            ["🤖", "AI", "It makes tasks easier, but too much reliance can limit creativity."],
+            ["⚡", "Tools", "Email, Microsoft Teams and Google Drive make teamwork faster."],
+            ["🤖", "AI", "Tools like ChatGPT and Gemini make tasks easier, but too much reliance can limit creativity."],
             ["⚖️", "Balance", "Technology should support our thinking, not replace it."]
         ]
     }
@@ -104,6 +138,8 @@ function openLevel(i) {
         '<div class="stats-box">' +
         '<h3 class="px">SKILL STATS</h3>' +
         '<div class="stat-item"><div class="stat-top"><span>Problem-solving</span><span class="stat-pct">90%</span></div><div class="stat-bar"><i style="width:90%"></i></div></div>' +
+        '<div class="stat-item"><div class="stat-top"><span>Communication</span><span class="stat-pct">80%</span></div><div class="stat-bar"><i style="width:80%"></i></div></div>' +
+        '<div class="stat-item"><div class="stat-top"><span>Time management</span><span class="stat-pct">85%</span></div><div class="stat-bar"><i style="width:85%"></i></div></div>' +
         '<div class="stat-item"><div class="stat-top"><span>Attention to detail</span><span class="stat-pct">94%</span></div><div class="stat-bar"><i style="width:94%"></i></div></div>' +
         '<div class="stat-item"><div class="stat-top"><span>Working under pressure</span><span class="stat-pct">84%</span></div><div class="stat-bar"><i style="width:84%"></i></div></div>' +
         '<div class="stat-item"><div class="stat-top"><span>Teamwork (leveling up!)</span><span class="stat-pct">55%</span></div><div class="stat-bar"><i style="width:55%"></i></div></div>' +
@@ -154,6 +190,8 @@ function end() {
     L.forEach(function (l, i) {
         html += '<span class="chip" style="background:' + l.c + ';animation-delay:' + (i * 0.2) + 's">' + l.b + '</span>';
     });
+    // الوسام الرابع: يطابق مهارة التواصل في المرحلة 2
+    html += '<span class="chip" style="background:#fb923c;animation-delay:' + (L.length * 0.2) + 's">Communicator</span>';
     $('badges').innerHTML = html;
     show('s-end', 'COMPLETE');
     confetti(180);
