@@ -20,7 +20,7 @@ var L = [
         ]
     },
     {
-        t: "Essential Business Skills", c: "#ec4899", b: "Problem Solver",
+        t: "Essential Business Skills", c: "#ec4899", b: "Problem Solver", extra: "Communicator",
         text:`Employees need several essential skills to succeed in the workplace, and I believe problem-solving is one of
         the most important. Every job involves challenges, and employees who can analyze a problem and find a practical 
         solution save time and money for their company. Communication is also vital because clear messages prevent 
@@ -106,7 +106,7 @@ function showMap() {
     L.forEach(function (l, i) {
         var locked = i > 0 && !done[i - 1];
         var icon = locked ? '🔒' : (done[i] ? '✓' : i + 1);
-        var sub = done[i] ? 'Completed · badge: ' + l.b : (locked ? 'Locked' : '5 marks · tap to play');
+        var sub = done[i] ? 'Completed · ' + (l.extra ? 'badges: ' + l.b + ' + ' + l.extra : 'badge: ' + l.b) : (locked ? 'Locked' : '5 marks · tap to play');
         html += '<button class="node ' + (locked ? 'locked ' : '') + (done[i] ? 'done' : '') + '" style="--a:' + l.c + '" data-i="' + i + '">' +
                 '<span class="num px">' + icon + '</span>' +
                 '<span><b>' + l.t + '</b><small>' + sub + '</small></span></button>';
@@ -177,7 +177,7 @@ function finish() {
     if (!done[cur]) {
         done[cur] = true;
         setXp(xp + 5);
-        toast('+5 XP · Badge: ' + L[cur].b);
+        toast('+5 XP · ' + (L[cur].extra ? 'Badges: ' + L[cur].b + ' + ' + L[cur].extra : 'Badge: ' + L[cur].b));
         confetti(60);
     }
     if (cur < 2) openLevel(cur + 1);
@@ -186,12 +186,15 @@ function finish() {
 
 // شاشة النهاية
 function end() {
-    var html = '';
-    L.forEach(function (l, i) {
-        html += '<span class="chip" style="background:' + l.c + ';animation-delay:' + (i * 0.2) + 's">' + l.b + '</span>';
+    var html = '', n = 0;
+    function chip(text, color) {
+        html += '<span class="chip" style="background:' + color + ';animation-delay:' + (n * 0.2) + 's">' + text + '</span>';
+        n++;
+    }
+    L.forEach(function (l) {
+        chip(l.b, l.c);
+        if (l.extra) chip(l.extra, '#fb923c');   // الوسام الإضافي للمرحلة
     });
-    // الوسام الرابع: يطابق مهارة التواصل في المرحلة 2
-    html += '<span class="chip" style="background:#fb923c;animation-delay:' + (L.length * 0.2) + 's">Communicator</span>';
     $('badges').innerHTML = html;
     show('s-end', 'COMPLETE');
     confetti(180);
