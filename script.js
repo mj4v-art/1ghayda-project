@@ -246,3 +246,96 @@ function tick() {
     if (ps.length) requestAnimationFrame(tick);
     else cx.clearRect(0, 0, cv.width, cv.height); // آخر مسح: المفرقعات تختفي
 }
+
+// ===================== الأصوات =====================
+// الصقي هذا الكود في آخر ملف script.js (بعد دالة tick) بدون ما تغيرين شي ثاني.
+
+var ac = null;       // محرك الصوت (يشتغل بعد أول ضغطة)
+var muted = false;   // هل الصوت مكتوم؟
+
+function audio() {
+    try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+    } catch (e) { ac = null; }
+    return ac;
+}
+
+// تصنع نغمة وحدة: التردد، المدة، نوع الموجة، التأخير
+function tone(freq, dur, type, delay) {
+    if (muted) return;
+    var a = audio();
+    if (!a) return;
+    var t = a.currentTime + (delay || 0);
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'square';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(a.destination);
+    o.start(t);
+    o.stop(t + dur);
+}
+
+// مجموعة الأصوات
+var sfx = {
+    tap:  function () { tone(440, 0.06); },
+    flip: function () { tone(520, 0.08); tone(780, 0.08, 'square', 0.07); },
+    lock: function () { tone(180, 0.25, 'sawtooth'); },
+    level: function () {
+        tone(660, 0.1);
+        tone(880, 0.1, 'square', 0.1);
+        tone(1100, 0.18, 'square', 0.2);
+    },
+    win: function () {
+        [523, 659, 784, 1047, 1319].forEach(function (f, i) {
+            tone(f, 0.18, 'square', i * 0.12);
+        });
+    }
+};
+
+// نسمع كل الضغطات من مكان واحد، فما نحتاج نعدل الدوال القديمة
+document.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+
+    if (el.closest('#mute')) return;                 // زر الكتم له كودة الخاص
+
+    if (el.closest('.fc')) { sfx.flip(); return; }   // قلب الكرت
+
+    var node = el.closest('.node');                  // مراحل الخريطة
+    if (node) {
+        if (node.classList.contains('locked')) sfx.lock();
+        else sfx.tap();
+        return;
+    }
+
+    if (el.closest('#fin')) {                        // زر Next level / Finish
+        if (!done[cur]) sfx.level(); else sfx.tap();
+        if (cur === 2) setTimeout(sfx.win, 700);     // صوت الفوز مع شاشة النهاية
+        return;
+    }
+
+    if (el.closest('.btn, #bk, #mp, #theme')) sfx.tap();  // باقي الأزرار
+}, true);
+
+// زر الكتم: يظهر بجانب زر الثيم
+var th = $('theme');
+var box = document.createElement('span');
+box.style.cssText = 'display:flex;gap:6px;align-items:center';
+th.parentNode.insertBefore(box, th);
+
+var mb = document.createElement('button');
+mb.id = 'mute';
+mb.className = 'tbtn';
+mb.textContent = '🔊';
+mb.setAttribute('aria-label', 'Sound on/off');
+mb.onclick = function () {
+    muted = !muted;
+    mb.textContent = muted ? '🔇' : '🔊';
+    if (!muted) sfx.tap();
+};
+
+box.appendChild(mb);
+box.appendChild(th);
