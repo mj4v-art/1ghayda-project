@@ -1,36 +1,32 @@
 * { box-sizing: border-box; }
 
 /* الألوان في مكان واحد: غيّريها هنا وتتغير في كل الموقع */
+/* الموقع يفتح غامق دايماً، حتى لو إعدادات الجهاز فاتحة */
 :root {
-    --bg: #fdf4ff;
-    --bg2: #f3e4ff;
-    --card: #ffffff;
-    --text: #2b1b3d;
-    --muted: #6b5a80;
-    --line: #e8cfff;
+    --bg: #0e0820;
+    --bg2: #1b1038;
+    --card: #231644;
+    --text: #f5ecff;
+    --muted: #c4b0e0;
+    --line: #44306b;
     --p: #a855f7;
     --k: #ec4899;
     --c: #06b6d4;
     --o: #fb923c;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    color-scheme: light;
-}
-
-/* الوضع الداكن تلقائياً حسب الجهاز */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #0e0820; --bg2: #1b1038; --card: #231644;
-        --text: #f5ecff; --muted: #c4b0e0; --line: #44306b;
-        color-scheme: dark;
-    }
-}
-
-/* الوضع الداكن لما تضغطين زر الثيم */
-:root[data-theme="dark"] {
-    --bg: #0e0820; --bg2: #1b1038; --card: #231644;
-    --text: #f5ecff; --muted: #c4b0e0; --line: #44306b;
     color-scheme: dark;
+}
+
+/* الوضع الفاتح لما تضغطين زر الثيم */
+:root[data-theme="light"] {
+    --bg: #fdf4ff;
+    --bg2: #f3e4ff;
+    --card: #ffffff;
+    --text: #2b1b3d;
+    --muted: #6b5a80;
+    --line: #e8cfff;
+    color-scheme: light;
 }
 
 body {
@@ -69,8 +65,7 @@ body {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+    background: var(--bg2);
     border-bottom: 2px solid var(--line);
     padding: 10px 14px;
 }
@@ -102,6 +97,19 @@ main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding
 .start { padding: 26px 0; }
 .pad { animation: fl 2.4s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(168, 85, 247, 0.5)); }
 @keyframes fl { 50% { transform: translateY(-12px) rotate(-3deg); } }
+
+.ps5-pad {
+    display: inline-block;
+    overflow: visible;
+}
+.ps5-pad circle,
+.ps5-pad path,
+.ps5-pad rect,
+.ps5-pad polygon,
+.ps5-pad line {
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
 .title {
     font-size: clamp(1.2rem, 6vw, 2rem);
     margin: 20px 0 12px;
@@ -162,7 +170,7 @@ main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding
 .node small { color: var(--muted); }
 .num { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--a); color: #fff; display: grid; place-items: center; font-size: 0.9rem; }
 .node.locked { opacity: 0.55; filter: grayscale(0.6); }
-.node.done { background: color-mix(in srgb, var(--a) 14%, var(--card)); }
+.node.done { background: var(--bg2); }
 
 /* بطاقة المرحلة: --a هو لون المرحلة */
 .card {
@@ -248,9 +256,9 @@ main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding
 .stats-box {
     margin-top: 20px;
     padding: 14px 16px;
-    border: 2px dashed color-mix(in srgb, var(--a) 60%, var(--line));
+    border: 2px dashed var(--line);
     border-radius: 18px;
-    background: color-mix(in srgb, var(--a) 6%, var(--bg2));
+    background: var(--bg2);
 }
 .stats-box h3 {
     margin: 0 0 12px !important;
@@ -276,7 +284,7 @@ main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding
 .stat-bar {
     height: 10px;
     border-radius: 99px;
-    background: color-mix(in srgb, var(--a) 18%, var(--line));
+    background: var(--line);
     overflow: hidden;
 }
 .stat-bar i {
@@ -299,8 +307,7 @@ main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding
     justify-content: space-between;
     gap: 8px;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(10px);
+    background: var(--bg2);
     border-top: 2px solid var(--line);
 }
 .dock .btn { margin: 0; padding: 11px 18px; }
